@@ -1,0 +1,458 @@
+EJEMPLO PASO A PASO DE USO DEL SISTEMA
+Sistema de Control de Carpetas Fiscales - Archivo Central
+
+INSTALACION DEL PROYECTO EN XAMPP
+
+1. ABRIR XAMPP
+
+El usuario debe abrir el Panel de Control de XAMPP.
+
+Luego debe iniciar los servicios:
+
+- Apache
+- MySQL
+
+Ambos servicios deben quedar en color verde o con estado Running.
+
+
+2. COPIAR EL PROYECTO EN HTDOCS
+
+El proyecto debe estar ubicado dentro de la carpeta htdocs de XAMPP.
+
+Ruta recomendada:
+
+C:\xampp\htdocs\sistema-carpetas-fiscales
+
+La estructura debe quedar asi:
+
+C:\xampp\htdocs\sistema-carpetas-fiscales\public
+C:\xampp\htdocs\sistema-carpetas-fiscales\api-gateway
+C:\xampp\htdocs\sistema-carpetas-fiscales\catalogo-service
+C:\xampp\htdocs\sistema-carpetas-fiscales\carpeta-service
+C:\xampp\htdocs\sistema-carpetas-fiscales\prestamo-service
+C:\xampp\htdocs\sistema-carpetas-fiscales\desarchivamiento-service
+C:\xampp\htdocs\sistema-carpetas-fiscales\movimiento-service
+C:\xampp\htdocs\sistema-carpetas-fiscales\reporte-service
+C:\xampp\htdocs\sistema-carpetas-fiscales\notificacion-service
+C:\xampp\htdocs\sistema-carpetas-fiscales\database
+
+
+3. ABRIR PHPMYADMIN
+
+Con Apache y MySQL encendidos, abrir el navegador e ingresar a:
+
+http://localhost/phpmyadmin
+
+
+4. IMPORTAR LA BASE DE DATOS SQL
+
+Dentro de phpMyAdmin realizar los siguientes pasos:
+
+1. Hacer clic en la opcion Importar.
+2. Hacer clic en Seleccionar archivo.
+3. Buscar el archivo:
+
+C:\xampp\htdocs\sistema-carpetas-fiscales\database\sistema_carpetas_fiscales.sql
+
+4. Seleccionar el archivo SQL.
+5. Dejar las opciones por defecto.
+6. Hacer clic en el boton Importar o Continuar.
+
+El script SQL creara automaticamente:
+
+- La base de datos sistema_carpetas_fiscales.
+- Las tablas necesarias.
+- Las claves primarias.
+- Las claves foraneas.
+- Los indices.
+- Los datos iniciales de prueba.
+
+
+5. VERIFICAR LA BASE DE DATOS
+
+Despues de importar el SQL, en phpMyAdmin debe aparecer la base de datos:
+
+sistema_carpetas_fiscales
+
+Dentro de ella deben existir las tablas:
+
+- fiscalias
+- despachos
+- carpetas
+- prestamos
+- desarchivamientos
+- movimientos
+- notificaciones
+- usuarios
+
+
+6. VERIFICAR LA CONEXION PDO
+
+Los archivos de conexion estan dentro de la carpeta config de cada microservicio.
+
+Ejemplo:
+
+catalogo-service\config\Database.php
+carpeta-service\config\Database.php
+prestamo-service\config\Database.php
+
+La conexion esta configurada para XAMPP por defecto:
+
+Host: localhost
+Base de datos: sistema_carpetas_fiscales
+Usuario: root
+Contrasena: vacia
+
+Si tu XAMPP tiene otra contrasena para MySQL, debes cambiarla en los archivos Database.php.
+
+
+7. ABRIR EL SISTEMA EN EL NAVEGADOR
+
+Para ejecutar el sistema, abrir:
+
+http://localhost/sistema-carpetas-fiscales/public/
+
+Si todo esta correcto, se mostrara el Dashboard principal del sistema.
+
+
+8. PRUEBA INICIAL RECOMENDADA
+
+Para comprobar que el sistema funciona:
+
+1. Entrar a Catalogos -> Fiscalias.
+2. Registrar una fiscalia.
+3. Entrar a Catalogos -> Despachos.
+4. Registrar un despacho asociado a la fiscalia.
+5. Entrar a Carpetas -> Registrar.
+6. Registrar una carpeta fiscal.
+7. Entrar a Carpetas -> Consultar.
+8. Verificar que la carpeta aparezca con estado ARCHIVO_CENTRAL.
+
+
+1. ENTRAR AL SISTEMA
+
+El usuario abre el navegador e ingresa a:
+
+http://localhost/sistema-carpetas-fiscales/public/
+
+El sistema muestra el Dashboard principal, donde se observan:
+
+- Total de carpetas registradas.
+- Carpetas en Archivo Central.
+- Carpetas prestadas.
+- Carpetas desarchivadas.
+- Alertas por tiempo de prestamo.
+- Ultimos movimientos.
+- Accesos rapidos.
+
+
+2. REGISTRAR UNA FISCALIA
+
+El usuario ingresa al menu lateral:
+
+Catalogos -> Fiscalias
+
+Luego completa el formulario:
+
+Codigo: 4FPPC-HYO
+Nombre: 4ta Fiscalia Provincial Penal Corporativa de Huancayo
+
+Despues hace clic en:
+
+Guardar
+
+El sistema registra la fiscalia y la muestra en la tabla de fiscalias registradas.
+
+
+3. REGISTRAR UN DESPACHO
+
+El usuario ingresa al menu lateral:
+
+Catalogos -> Despachos
+
+Completa el formulario:
+
+Fiscalia: 4FPPC-HYO
+Codigo: 3D
+Nombre: Tercer Despacho
+
+Luego hace clic en:
+
+Guardar
+
+El sistema registra el despacho asociado a la fiscalia seleccionada.
+
+
+4. REGISTRAR UNA CARPETA FISCAL
+
+El usuario ingresa al menu lateral:
+
+Carpetas -> Registrar
+
+Completa los datos de la carpeta:
+
+Numero de carpeta fiscal: 12-2026
+Imputado: Juan Perez Quispe
+Agraviado: Rosa Cardenas Lopez
+Delito: Robo simple
+Fiscalia: 4FPPC-HYO
+Despacho: 3D
+Fiscal responsable: Milagros Amaya Linares
+Folios: 200
+Estado documental: Archivo consentido
+Correo electronico: m.amaya@mp.gob.pe
+
+Luego hace clic en:
+
+Registrar carpeta
+
+El sistema realiza las siguientes validaciones:
+
+- Verifica que la fiscalia exista.
+- Verifica que el despacho exista.
+- Verifica que el despacho pertenezca a la fiscalia.
+- Verifica que la carpeta no este duplicada.
+
+Si todo es correcto:
+
+- Registra la carpeta con estado ARCHIVO_CENTRAL.
+- Guarda la fecha de registro automaticamente.
+- Registra un movimiento de tipo REGISTRO.
+
+
+5. CONSULTAR LA CARPETA REGISTRADA
+
+El usuario ingresa al menu lateral:
+
+Carpetas -> Consultar
+
+Busca la carpeta por numero:
+
+12-2026
+
+El sistema muestra la carpeta en una tabla con estado:
+
+ARCHIVO_CENTRAL
+
+Como la carpeta esta en Archivo Central, el sistema permite:
+
+- Ver historial.
+- Prestar carpeta.
+- Desarchivar carpeta.
+
+
+6. REGISTRAR PRESTAMO DE LA CARPETA
+
+El usuario ingresa al menu lateral:
+
+Movimientos -> Prestar
+
+Busca la carpeta:
+
+12-2026
+
+El sistema muestra los datos de la carpeta y valida que esta disponible para prestamo.
+
+Luego el usuario completa:
+
+Fiscalia solicitante: 4FPPC-HYO
+Solicitante: Milagros Amaya Linares
+Fecha de prestamo: 20/05/2026
+Motivo: Copia de actuados
+
+Luego hace clic en:
+
+Confirmar prestamo
+
+El sistema realiza lo siguiente:
+
+- Registra el prestamo como ACTIVO.
+- Cambia el estado de la carpeta de ARCHIVO_CENTRAL a PRESTADA.
+- Registra un movimiento de tipo PRESTAMO.
+
+
+7. VER PRESTAMOS ACTIVOS
+
+El usuario ingresa al menu lateral:
+
+Movimientos -> Prestamos activos
+
+El sistema muestra la carpeta prestada:
+
+Carpeta: 12-2026
+Solicitante: Milagros Amaya Linares
+Estado del prestamo: ACTIVO
+Dias transcurridos: 0
+Alerta: VERDE
+
+El sistema calcula automaticamente los dias transcurridos desde la fecha de prestamo.
+
+Los colores de alerta son:
+
+0 a 3 dias  -> VERDE
+4 a 5 dias  -> AMARILLO
+6 a 9 dias  -> NARANJA
+10 o mas    -> ROJO
+
+
+8. ENVIAR RECORDATORIOS SIMULADOS
+
+Desde el Dashboard, el usuario puede hacer clic en:
+
+Recordatorios
+
+El sistema revisa los prestamos activos.
+
+Si un prestamo tiene 5 dias, genera:
+
+RECORDATORIO_DIA_5
+
+Si un prestamo tiene 10 dias o mas, genera:
+
+RECORDATORIO_DIA_10
+
+Ejemplo de notificacion simulada:
+
+Carpeta: 12-2026
+Correo destino: m.amaya@mp.gob.pe
+Tipo de alerta: RECORDATORIO_DIA_5
+Estado de envio: SIMULADO
+
+El sistema evita registrar recordatorios duplicados para el mismo prestamo y el mismo tipo de alerta.
+
+
+9. REGISTRAR DEVOLUCION
+
+Cuando la carpeta regresa al Archivo Central, el usuario ingresa al menu lateral:
+
+Movimientos -> Devoluciones
+
+Selecciona la carpeta prestada:
+
+12-2026 - Milagros Amaya Linares
+
+Completa:
+
+Fecha de devolucion: 25/05/2026
+Observacion: Devuelto sin observaciones
+
+Luego hace clic en:
+
+Confirmar devolucion
+
+El sistema realiza lo siguiente:
+
+- Cambia el prestamo a DEVUELTO.
+- Cambia la carpeta de PRESTADA a ARCHIVO_CENTRAL.
+- Registra un movimiento de tipo DEVOLUCION.
+
+
+10. VER HISTORIAL DE LA CARPETA
+
+El usuario ingresa al menu lateral:
+
+Movimientos -> Historial
+
+Busca:
+
+12-2026
+
+El sistema muestra la trazabilidad de la carpeta:
+
+REGISTRO       -> Estado nuevo: ARCHIVO_CENTRAL
+PRESTAMO       -> ARCHIVO_CENTRAL a PRESTADA
+DEVOLUCION     -> PRESTADA a ARCHIVO_CENTRAL
+
+El historial permite revisar:
+
+- Fecha del movimiento.
+- Tipo de movimiento.
+- Estado anterior.
+- Estado nuevo.
+- Descripcion.
+- Usuario responsable.
+
+El historial no se elimina.
+
+
+11. DESARCHIVAR UNA CARPETA
+
+Si la carpeta ya no sera prestada y debe desarchivarse, el usuario ingresa al menu lateral:
+
+Movimientos -> Desarchivar
+
+Busca la carpeta:
+
+12-2026
+
+El sistema valida que la carpeta este en estado:
+
+ARCHIVO_CENTRAL
+
+Si esta disponible, el usuario completa:
+
+Fecha: 26/05/2026
+Solicitante: Milagros Amaya Linares
+Motivo: Reapertura o requerimiento fiscal
+Observacion: Se remite para tramite correspondiente
+
+Luego hace clic en:
+
+Confirmar desarchivamiento
+
+El sistema realiza lo siguiente:
+
+- Registra el desarchivamiento.
+- Cambia la carpeta a DESARCHIVADA.
+- Registra un movimiento de tipo DESARCHIVAMIENTO.
+
+Desde ese momento, la carpeta ya no puede prestarse ni devolverse.
+
+
+12. GENERAR REPORTES
+
+El usuario puede ingresar a:
+
+Reportes -> Carpetas
+Reportes -> Prestadas
+Reportes -> Devueltas
+Reportes -> Desarchivadas
+
+En cada reporte puede aplicar filtros, por ejemplo:
+
+- Numero de carpeta.
+- Fiscalia.
+- Despacho.
+- Estado.
+- Fecha desde.
+- Fecha hasta.
+- Solicitante.
+
+El sistema permite:
+
+- Exportar a Excel.
+- Imprimir.
+- Guardar como PDF desde la opcion de impresion del navegador.
+
+
+RESUMEN DEL FLUJO NORMAL DE USO
+
+1. Registrar fiscalia.
+2. Registrar despacho.
+3. Registrar carpeta fiscal.
+4. Consultar carpeta.
+5. Prestar carpeta.
+6. Controlar alertas.
+7. Enviar recordatorios simulados.
+8. Devolver carpeta.
+9. Revisar historial.
+10. Generar reportes.
+
+
+RESUMEN DEL FLUJO DE DESARCHIVAMIENTO
+
+1. Buscar carpeta en Archivo Central.
+2. Registrar desarchivamiento.
+3. Cambiar carpeta a DESARCHIVADA.
+4. Bloquear prestamos y devoluciones futuras.
+5. Registrar historial del movimiento.

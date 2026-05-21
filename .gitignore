@@ -1,0 +1,20 @@
+# Sistema operativo / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Dependencias y artefactos temporales
+vendor/
+node_modules/
+*.log
+*.tmp
+*.bak
+
+# Configuracion local sensible
+.env
+.env.*
+
+# Cachés
+.cache/
+coverage/
